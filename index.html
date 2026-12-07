@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeuanganKu - Dashboard Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">K</div>
+        <div>
+            <h2>KeuanganKu</h2>
+            <small>Personal Finance</small>
+        </div>
+    </div>
+
+    <p class="menu-title">MENU UTAMA</p>
+    <a href="#dashboard" class="menu active">▦ Dashboard</a>
+    <a href="#ringkasan" class="menu">◷ Ringkasan</a>
+    <a href="#transaksi" class="menu">⇄ Transaksi</a>
+    <a href="#grafik" class="menu">▥ Grafik Keuangan</a>
+
+    <div class="sidebar-bottom">
+        <div class="profile">
+            <div class="avatar">A</div>
+            <div>
+                <b>Keuangan Pribadi</b>
+                <small>Pengelola Keuangan</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="welcome">Selamat datang 👋</p>
+            <h1>Dashboard Keuangan</h1>
+            <p class="subtitle">Pantau pemasukan dan pengeluaranmu.</p>
+        </div>
+        <div class="date-box" id="tanggalHariIni"></div>
+    </header>
+
+    <section id="dashboard">
+        <div class="section-heading">
+            <div>
+                <h2>Ringkasan Keuangan</h2>
+                <p>Kondisi keuangan bulan ini</p>
+            </div>
+            <span class="period">● Bulanan</span>
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-card income">
+                <div class="card-top">
+                    <span>Total Pemasukan</span>
+                    <span class="card-icon">↗</span>
+                </div>
+                <h2 id="totalPemasukan">Rp420.000</h2>
+                <small>Uang masuk bulan ini</small>
+            </div>
+
+            <div class="summary-card expense">
+                <div class="card-top">
+                    <span>Total Pengeluaran</span>
+                    <span class="card-icon">↘</span>
+                </div>
+                <h2 id="totalPengeluaran">Rp610.000</h2>
+                <small>Seluruh pengeluaran</small>
+            </div>
+
+            <div class="summary-card balance">
+                <div class="card-top">
+                    <span>Sisa Uang</span>
+                    <span class="card-icon">💰</span>
+                </div>
+                <h2 id="sisaUang">Rp110.000</h2>
+                <small>Uang yang masih tersedia</small>
+            </div>
+
+            <div class="summary-card saving">
+                <div class="card-top">
+                    <span>Total Tabungan</span>
+                    <span class="card-icon">🏦</span>
+                </div>
+                <h2 id="totalTabungan">Rp110.000</h2>
+                <small>Sisa tabungan saat ini</small>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="content-grid" id="ringkasan">
+
+        <div class="panel chart-panel" id="grafik">
+            <div class="panel-heading">
+                <div>
+                    <h2>Grafik Keuangan</h2>
+                    <p>Perbandingan pemasukan dan pengeluaran</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="financeChart"></canvas>
+            </div>
+            <div class="chart-legend">
+                <span><i class="dot green"></i> Pemasukan</span>
+                <span><i class="dot red"></i> Pengeluaran</span>
+            </div>
+        </div>
+
+        <div class="panel saving-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Ringkasan Tabungan</h2>
+                    <p>Penggunaan tabungan bulan ini</p>
+                </div>
+            </div>
+
+            <div class="saving-circle">
+                <div>
+                    <h2 id="persentaseTabungan">37%</h2>
+                    <small>Tabungan tersisa</small>
+                </div>
+            </div>
+
+            <div class="saving-detail">
+                <div>
+                    <span><i class="dot blue"></i> Tabungan awal</span>
+                    <b id="tabunganAwal">Rp300.000</b>
+                </div>
+                <div>
+                    <span><i class="dot orange"></i> Tabungan terpakai</span>
+                    <b id="tabunganTerpakai">Rp190.000</b>
+                </div>
+                <div>
+                    <span><i class="dot green"></i> Sisa tabungan</span>
+                    <b id="sisaTabungan">Rp110.000</b>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="panel income-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Detail Pemasukan</h2>
+                <p>Perhitungan uang harian</p>
+            </div>
+            <span class="tag green-tag">Pemasukan</span>
+        </div>
+
+        <div class="income-details">
+            <div>
+                <small>Pemasukan per hari</small>
+                <h3>Rp20.000</h3>
+            </div>
+            <div>
+                <small>Jumlah hari</small>
+                <h3>21 Hari</h3>
+            </div>
+            <div>
+                <small>Total per bulan</small>
+                <h3 class="green-text">Rp420.000</h3>
+            </div>
+        </div>
+        <p class="note">Perhitungan: Rp20.000 × 21 hari = Rp420.000. Sabtu dan Minggu tidak dihitung.</p>
+    </section>
+
+    <section class="panel transaction-panel" id="transaksi">
+        <div class="panel-heading">
+            <div>
+                <h2>Transaksi Terbaru</h2>
+                <p>Daftar pemasukan dan pengeluaran</p>
+            </div>
+            <button class="primary-btn" onclick="bukaForm()">+ Tambah Transaksi</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Transaksi</th>
+                        <th>Kategori</th>
+                        <th>Tanggal</th>
+                        <th>Jumlah</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftarTransaksi"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="modal" id="modalTransaksi">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <div>
+                    <h2>Tambah Transaksi</h2>
+                    <p>Masukkan data transaksi baru</p>
+                </div>
+                <button class="close-btn" onclick="tutupForm()">×</button>
+            </div>
+
+            <form id="formTransaksi">
+                <label>Nama Transaksi</label>
+                <input type="text" id="nama" placeholder="Contoh: Membeli buku" required>
+
+                <label>Kategori</label>
+                <select id="kategori" required>
+                    <option value="">Pilih kategori</option>
+                    <option>Gaji / Uang Harian</option>
+                    <option>Make Up</option>
+                    <option>Transportasi</option>
+                    <option>Jajan</option>
+                    <option>Baju</option>
+                    <option>Skincare</option>
+                    <option>Lainnya</option>
+                </select>
+
+                <label>Jenis Transaksi</label>
+                <select id="jenis" required>
+                    <option value="keluar">Pengeluaran</option>
+                    <option value="masuk">Pemasukan</option>
+                </select>
+
+                <label>Tanggal</label>
+                <input type="date" id="tanggal" required>
+
+                <label>Jumlah (Rp)</label>
+                <input type="number" id="jumlah" placeholder="Contoh: 50000" min="1" required>
+
+                <label>Status</label>
+                <select id="status">
+                    <option>Lunas</option>
+                    <option>Belum Lunas</option>
+                </select>
+
+                <button type="submit" class="primary-btn full-btn">Simpan Transaksi</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 KeuanganKu | Kelola uang dengan lebih bijak 💙</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
